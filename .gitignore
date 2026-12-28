@@ -44,3 +44,22 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /lib/core/constants.dart
+# Private local configuration and generated server state
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+backend/data/
+config/app.local.json
+android/key.properties
+*.jks
+*.keystore
+artifacts/
+
+# Build outputs from any platform
+**/build/

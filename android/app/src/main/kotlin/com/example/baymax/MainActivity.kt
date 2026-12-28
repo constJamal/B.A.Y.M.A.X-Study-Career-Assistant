@@ -1,4 +1,4 @@
-package com.example.baymax
+package com.constjamal.baymax
 
 import io.flutter.embedding.android.FlutterActivity
 
