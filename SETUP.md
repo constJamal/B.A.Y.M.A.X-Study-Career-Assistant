@@ -99,4 +99,4 @@ Tests cover note/workspace isolation, retrieval, graph routing, budget validatio
 
 ## Earlier version
 
-Original screens, services, generated models, and unused desktop project folders are preserved in `legacy/`. They are not imported or analyzed by the new entry point. Historical architecture and edge-function documents describe the earlier implementation; `README.md` and this guide describe version 2.
+Original screens, services, generated models, and unused desktop project folders are preserved in `legacy/`. They are not imported or analyzed by the new entry point. Historical architecture and edge-function documents under `legacy/docs/` describe the earlier implementation; `README.md` and this guide describe version 2.
