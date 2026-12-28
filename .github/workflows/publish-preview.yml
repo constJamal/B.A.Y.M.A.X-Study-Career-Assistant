@@ -1,0 +1,33 @@
+name: Publish verified Android preview
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Check and build BAYMAX run containing the APK
+        required: true
+        default: '52290438749'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: baymax-android-preview
+          path: preview
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify package and publish prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=$(find preview -name '*.apk' -print -quit)
+          test -n "$APK"
+          SIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$SIGNER" verify "$APK"
+          cp "$APK" BAYMAX-v2.0.0-preview.1.apk
+          sha256sum BAYMAX-v2.0.0-preview.1.apk > SHA256SUMS.txt
+          gh release create v2.0.0-preview.1 BAYMAX-v2.0.0-preview.1.apk SHA256SUMS.txt --target c338fe6 --prerelease --title "BAYMAX 2.0 — Android workspace preview" --notes-file RELEASE_NOTES.md
