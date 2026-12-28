@@ -30,4 +30,8 @@ jobs:
           "$SIGNER" verify "$APK"
           cp "$APK" BAYMAX-v2.0.0-preview.1.apk
           sha256sum BAYMAX-v2.0.0-preview.1.apk > SHA256SUMS.txt
+          if gh release view v2.0.0-preview.1 >/dev/null 2>&1; then
+            gh release upload v2.0.0-preview.1 BAYMAX-v2.0.0-preview.1.apk SHA256SUMS.txt --clobber
+          else
           gh release create v2.0.0-preview.1 BAYMAX-v2.0.0-preview.1.apk SHA256SUMS.txt --target c338fe6 --prerelease --title "BAYMAX 2.0 — Android workspace preview" --notes-file RELEASE_NOTES.md
+          fi
